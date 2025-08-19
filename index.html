@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Doğum Günün Kutlu Olsun Reyyan</title>
+<style>
+body {
+  background-color: #2E8B57;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  margin: 0;
+  color: white;
+}
+h1 {
+  text-shadow: 2px 2px 4px #000;
+  text-align: center;
+  margin: 20px 0;
+  width: 90%;
+}
+#chatbox {
+  width: 90%;
+  max-width: 450px;
+  height: 450px;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  color: black;
+}
+.message {
+  margin: 5px 0;
+  padding: 8px 12px;
+  border-radius: 15px;
+  max-width: 75%;
+}
+.user { background: #d1e7dd; align-self: flex-end; }
+.bot { background: #f8d7da; align-self: flex-start; }
+#inputArea {
+  margin-top: 10px;
+  display: flex;
+  width: 90%;
+  max-width: 450px;
+  margin-bottom: 5px;
+}
+#inputArea input { flex:1; padding:10px; border-radius:5px; border:1px solid #ccc;}
+#inputArea button { margin-left:5px; padding:10px; border:none; border-radius:5px; background:#228B22; color:white; cursor:pointer;}
+#footer { font-size:12px; margin-top:5px; color:#eee;}
+</style>
+</head>
+<body>
+<h1>Doğum Günün Kutlu Olsun Reyyan. İyi ki doğdun, nice mutlu senelerin olsun.</h1>
+<div id="chatbox"></div>
+<div id="inputArea">
+<input type="text" id="userInput" placeholder="Mesajını yaz...">
+<button onclick="sendMessage()">Gönder</button>
+</div>
+<div id="footer">Designed by Taha Can Yıldızhan.</div>
+
+<script>
+const chatbox = document.getElementById("chatbox");
+
+const muhabbetBaslangic = ["Merhaba! Nasılsın bugün?"];
+const muhabbetDevam = [
+  "Bende iyiyim, sorduğun için teşekkürler. Günün nasıl geçiyor?",
+  "Ne güzel! Gözlerin ışıl ışıl parlıyor ✨, bugün neler yaptın?",
+  "Harika! Seninle konuşmak çok keyifli. Bugün kendine zaman ayırabildin mi?",
+  "Sohbetimiz çok güzel gidiyor! Bugün keyfin yerinde mi?"
+];
+
+const sorular = [
+  "En sevdiğin renk hangisi?",
+  "Bu yıl için bir dileğin var mı?",
+  "En sevdiğin yemek hangisi?",
+  "Senin için kodlanmış bir yapay zeka olarak beni nasıl buldun?",
+  "Hangi tür müzikleri seversin?",
+  "En sevdiğin kitap veya film hangisi?"
+];
+
+let muhabbetIndex = 0;
+let soruIndex = 0;
+
+function addMessage(text, sender){
+  const msg = document.createElement("div");
+  msg.classList.add("message", sender);
+  msg.textContent = text;
+  chatbox.appendChild(msg);
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function botReply(userText){
+  userText = userText.toLowerCase();
+
+  if(userText.includes("tamam")){
+    addMessage("Ne mutlu seni burada görmek! Bugün doğum gününü öğrendim, iyi ki doğdun, nice mutlu senelerin olsun! 🎉💖", "bot");
+    setTimeout(()=> addMessage(muhabbetDevam[muhabbetIndex],"bot"), 500);
+    muhabbetIndex++;
+    return;
+  }
+  if(userText.includes("evet")){
+    addMessage("Harika! Seni burada görmek çok güzel. İyi ki doğdun, nice mutlu senelerin olsun! 🌟💛", "bot");
+    setTimeout(()=> addMessage(muhabbetDevam[muhabbetIndex],"bot"), 500);
+    muhabbetIndex++;
+    return;
+  }
+  if(userText.includes("tasarladı")){
+    addMessage("Beni Taha senin için kodladı 😎", "bot");
+    return;
+  }
+  if(userText.includes("teşekkür") || userText.includes("tesekkur") || userText.includes("tşk") || userText.includes("thanks")){
+    addMessage("Rica ederim! 😊", "bot");
+    setTimeout(()=> nextMuhabbetVeyaSoru(), 500);
+    return;
+  }
+
+  nextMuhabbetVeyaSoru();
+}
+
+function nextMuhabbetVeyaSoru(){
+  if(muhabbetIndex < muhabbetDevam.length){
+    addMessage(muhabbetDevam[muhabbetIndex], "bot");
+    muhabbetIndex++;
+  } else {
+    if (soruIndex < sorular.length){
+      addMessage(sorular[soruIndex], "bot");
+      soruIndex++;
+    } else {
+      addMessage("Sorularım bu kadardı 😊 Bu kadar geliştirildim. Doğum günün olduğunu öğrenince hemen sana soru sormaya hazırlandım 🎂💖 İyi ki doğdun!", "bot");
+    }
+  }
+}
+
+function sendMessage(){
+  const input = document.getElementById("userInput");
+  const userText = input.value.trim();
+  if(userText === "") return;
+  addMessage(userText,"user");
+  input.value = "";
+  setTimeout(()=>botReply(userText),500);
+}
+
+addMessage("Selam Reyyan 🦚! Ben senin için tasarlanmış bir chatbotum 🤖 Bugün doğum gününü kutlamak için buradayım. Önce biraz kibar bir muhabbet edelim 😊", "bot");
+setTimeout(()=> addMessage(muhabbetBaslangic[0],"bot"),500);
+</script>
+</body>
+</html>
